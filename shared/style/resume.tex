@@ -1,0 +1,32 @@
+% XeLaTeX. Static instances from Sunderland Sans 1.025, SQRE 75.
+% Regular uses the text cut at opsz 16 and Bold uses the display cut at 32.
+\usepackage[letterpaper,hmargin=0.63in,top=0.60in,bottom=0.50in]{geometry}
+\usepackage{fontspec,xcolor,enumitem}
+% Avoid extra spaces in extracted text for tightly kerned pairs such as Ty and Te.
+\setmainfont{SunderlandSans}[
+  Path=shared/fonts/, Extension=.ttf,
+  UprightFont=*-Regular, BoldFont=*-Bold, Ligatures=TeX, Kerning=Off
+]
+\definecolor{ink}{HTML}{102D3A}
+\definecolor{body}{HTML}{213743}
+\definecolor{teal}{HTML}{006B66}
+\definecolor{muted}{HTML}{435D68}
+\definecolor{rulecolor}{HTML}{ABC9C6}
+\usepackage[unicode,hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{label=\textcolor{teal}{•},leftmargin=1.25em,labelsep=.55em,
+  topsep=3pt,partopsep=0pt,itemsep=2.5pt,parsep=0pt}
+\newcommand{\divider}{\enspace\textcolor{teal}{·}\enspace}
+\newcommand{\heading}[1]{%
+  \par\addvspace{13pt}%
+  {\color{teal}\bfseries\fontsize{10pt}{13pt}\selectfont
+   \addfontfeatures{LetterSpace=9}\MakeUppercase{#1}}\quad
+  {\color{rulecolor}\leaders\hrule height 3.7pt depth -3.1pt\hfill}\kern0pt\par
+  \vspace{4pt}}
+\newcommand{\entry}[3]{%
+  \par\addvspace{8pt}%
+  {\color{ink}\fontsize{11.5pt}{14pt}\selectfont\textbf{#1}}%
+  \divider #2\hfill{\color{muted}\fontsize{9.5pt}{12pt}\selectfont #3}\par}
+\newcommand{\skillrow}[2]{\makebox[7em][l]{\textcolor{ink}{\textbf{#1}}}#2\par}

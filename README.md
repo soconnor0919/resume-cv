@@ -1,116 +1,25 @@
-# Resume & CV Generator
+# Sean O’Connor’s résumé and CV
 
-A LaTeX-based resume and CV generator with automated builds for both public and private versions. This repository serves two purposes:
-1. An actively maintained resume/CV using modern CI/CD practices
-2. A template that anyone can fork and customize for their own use
+The one-page résumé covers software engineering experience, projects, and selected research. The academic CV lists publications, research, and teaching in more detail.
 
-## Overview
+- [Résumé PDF](https://git.soconnor.dev/soconnor/resume-cv/releases/download/latest/resume.pdf)
+- [Academic CV PDF](https://git.soconnor.dev/soconnor/resume-cv/releases/download/latest/cv.pdf)
+- [GitHub releases](https://github.com/soconnor0919/resume-cv/releases/tag/latest)
 
-This project demonstrates professional DevOps practices while providing a beautiful LaTeX resume:
-- Automated builds via GitHub Actions for continuous deployment
-- Secure handling of sensitive information through environment variables
-- Makefile-based build system for easy local development
-- Clean separation of content and styling
+## Build locally
 
-## Latest PDFs
+Install TeX Live and `latexmk`. The résumé uses XeLaTeX with the bundled Sunderland Sans fonts. The CV uses pdfLaTeX and BibTeX. For a minimal TeX Live installation, install `enumitem`, `fontspec`, `xetex`, and `cm-super` if they are missing.
 
-The most recent public versions are always available at:
-- Resume: `https://github.com/soconnor0919/resume-cv/releases/download/latest/resume.pdf`
-- CV: `https://github.com/soconnor0919/resume-cv/releases/download/latest/cv.pdf`
+Copy `.secrets-template` to `.secrets` and fill in the contact fields. The public PDFs use the public contact fields. The private PDFs can also include a phone number.
 
-If mirroring to Gitea:
-- Resume: `https://git.soconnor.dev/soconnor/resume-cv/releases/download/latest/resume.pdf`
-- CV: `https://git.soconnor.dev/soconnor/resume-cv/releases/download/latest/cv.pdf`
+| Command | Output |
+| --- | --- |
+| `make public` | `output/resume-public.pdf` and `output/cv-public.pdf` |
+| `make private` | `output/resume-private.pdf` and `output/cv-private.pdf` |
+| `make resume` or `make cv` | Both variants of the selected document |
+| `make` or `make docker` | Both variants of both documents |
+| `make clean` | Clears generated files under `build/` and `output/` |
 
-Replace `USERNAME` with your GitHub username after forking.
+Edit `resume.tex` and `cv.tex` for document-specific content. Shared employer names, role titles, and dates live in `shared/sections/experience.tex`. The bibliography is in `subfiles/refs.bib`.
 
-## Project Structure
-
-```
-.
-├── cv.tex              # Extended CV template
-├── resume.tex          # Resume template (subset of CV)
-├── shared/             # Shared components
-│   ├── style/          # Common LaTeX styles
-│   │   └── common.tex  # Shared style definitions
-│   └── sections/       # Shared content sections
-│       ├── header.tex  # Contact information
-│       ├── education.tex
-│       ├── skills.tex
-│       ├── coursework.tex
-│       └── publications.tex
-├── scripts/            # Build helper scripts
-│   └── generate-personal-info.sh
-├── build/              # Build artifacts (git-ignored)
-├── output/             # Final PDFs (git-ignored)
-├── .secrets            # Personal information (git-ignored)
-├── Makefile            # Build system
-├── Dockerfile          # Docker build environment
-└── subfiles/
-    └── refs.bib        # BibTeX references
-```
-
-## Using as a Template
-
-1. Fork this repository
-2. Copy `.secrets-template` to `.secrets` and fill in your personal information
-3. Run `make` to generate both public and private versions
-   - Public version omits sensitive information like phone and address
-   - Private version includes all personal details from `.secrets`
-
-## Building
-
-### Using Make (Recommended)
-
-```bash
-# Build everything (public and private versions)
-make
-
-# Build only public versions
-make public
-
-# Build only private versions
-make private
-
-# Build only resume
-make resume
-
-# Build only CV
-make cv
-
-# Clean build artifacts
-make clean
-
-# Show all available targets
-make help
-```
-
-### Using Docker
-
-If you don't have LaTeX installed locally:
-
-```bash
-make docker
-```
-
-## Modifying Content
-
-The project uses a modular structure to avoid duplication:
-- Common sections are stored in `shared/sections/`
-- Styling is defined in `shared/style/common.tex`
-- The resume is a subset of the CV, reusing shared components
-- Add new sections by creating files in `shared/sections/` and including them with `\input{}`
-
-## CI/CD Pipeline
-
-The repository showcases modern DevOps practices through GitHub Actions:
-- Automated PDF generation on every push
-- Public version published as GitHub release with stable URLs
-- Private version securely generated for repository owner
-- Environment variables managed through GitHub Secrets
-
-You can see these practices in action by checking the [Actions tab](../../actions) and [Releases](../../releases).
-
-## License
-
-This template is available under the MIT License. Feel free to fork and customize it for your own needs. 
+GitHub Actions builds the public PDFs and checks the résumé page count on pull requests. Pushes to `main` also publish both the `latest` and numbered releases using the filenames `resume.pdf` and `cv.pdf`.

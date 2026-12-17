@@ -3,8 +3,8 @@
 % Include common style
 \input{shared/style/common}
 
-% Include personal information (check build/ first, then root)
-\IfFileExists{build/personal_info.tex}{\input{build/personal_info}}{\input{personal_info}}
+\input{personal_info}
+\input{shared/sections/experience}
 
 \begin{document}
 
@@ -40,6 +40,7 @@ My research focuses on advancing human-robot interaction through improved experi
     \item Conducted systematic literature review identifying key challenges in WoZ methodology reproducibility, informing platform design decisions and feature prioritization
 \end{itemize}
 
+\newpage
 \textscbf{Interdisciplinary Research Collaboration} \hfill \textscbf{Bucknell University}
 
 \textbf{Computer Science Research Assistant - Chemical Engineering Department} \hfill \textbf{Aug 2023 – May 2025}
@@ -117,6 +118,7 @@ My research focuses on advancing human-robot interaction through improved experi
     \item Technologies: Next.js, React, TypeScript, Node.js, WebSockets, PostgreSQL, Docker
 \end{itemize}
 
+\newpage
 \textbf{Autonomous Vehicle Control System - Chem-E-Car Competition} \hfill \textbf{C++/Arduino}
 \begin{itemize}[noitemsep,topsep=2pt]
     \item Designed embedded control system for autonomous hydrogen fuel cell-powered vehicle using finite state machine architecture
@@ -145,10 +147,11 @@ My research focuses on advancing human-robot interaction through improved experi
 \end{itemize}
 
 \resumesection{Professional Experience}
+\input{shared/sections/kibu}
 
-\textscbf{Riverhead Raceway} \hfill \textscbf{Riverhead, NY}
+\textscbf{\riverheadName} \hfill \textscbf{Riverhead, NY}
 
-\textbf{Software Developer} \hfill \textbf{Oct 2020 – Present}
+\textbf{\riverheadTitle} \hfill \textbf{\riverheadPeriod}
 \begin{itemize}[noitemsep,topsep=2pt]
     \item Architected and deployed production systems handling 250k+ monthly users and \$100,000+ in payment processing
     \item Led digital transformation initiative, replacing legacy paper-based systems with modern web applications
@@ -191,6 +194,7 @@ My research focuses on advancing human-robot interaction through improved experi
     \item Organized educational workshops on coffee science, brewing techniques, and sustainability
 \end{itemize}
 
+\newpage
 \resumesection{Conferences \& Presentations}
 
 \textscbf{IEEE RO-MAN 2025} \hfill \textscbf{Eindhoven, The Netherlands}

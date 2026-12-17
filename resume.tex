@@ -1,50 +1,71 @@
 \documentclass{article}
-\input{shared/style/common}
-\IfFileExists{build/personal_info.tex}{\input{build/personal_info}}{\input{personal_info}}
+\input{shared/style/resume}
+\input{personal_info}
+\input{shared/sections/experience}
+\hypersetup{pdftitle={\personalName\space — Software Engineer},pdfauthor={\personalName}}
 \begin{document}
-\input{shared/sections/header}
-\input{shared/sections/education}
+\color{body}\raggedright\fontsize{10pt}{13pt}\selectfont
+{\color{ink}\addfontfeatures{Kerning=On}\fontsize{29pt}{32pt}\selectfont\textbf{\personalName}}\hfill
+{\color{teal}\fontsize{15pt}{18pt}\selectfont Software Engineer}\par
+\vspace{3pt}
+\href{mailto:\personalEmail}{\personalEmail}\divider
+\href{https://\personalWebsite}{\personalWebsite}\divider
+\href{https://github.com/soconnor0919}{github.com/soconnor0919}%
+\newcommand{\blankphone}{~}%
+\newcommand{\nophone}{}%
+\ifx\personalPhone\nophone\else\ifx\personalPhone\blankphone\else
+  \divider\personalPhone
+\fi\fi\par
 
-\resumesection{Publications \& Research}
-\textbf{Human-Robot Interaction Researcher, Bucknell University} \hfill \textbf{Jan 2023 – May 2026}
-\begin{itemize}[noitemsep,topsep=2pt]
-    \item Published two first-author papers at IEEE RO-MAN (2024, 2025) on HRIStudio, a web-based Wizard-of-Oz platform for reproducible HRI studies; completed an honors thesis evaluating the platform
-    \item Achieved 100\% design fidelity and 96.7\% execution reliability vs.\ 66.7\% baseline; SUS usability score 76.7 vs.\ 59.2 for Choregraphe
-    \item Architected modular robot plugins, WebSocket teleoperation, comprehensive experiment logging, and RESTful ROS integration for NAO, Pepper, and custom robots
-\end{itemize}
-\textit{O'Connor, S. \& Perrone, L.F.}, ``A Web-Based Wizard-of-Oz Platform for Collaborative and Reproducible HRI Research,'' IEEE RO-MAN 2025.\\
-\textit{O'Connor, S. \& Perrone, L.F.}, ``HRIStudio: A Framework for Wizard-of-Oz Experiments in HRI Studies,'' IEEE RO-MAN 2024.
-
-\resumesection{Professional Experience}
-\textscbf{Hadlock technologies LLC} \hfill \textscbf{New York}
-\textbf{Founder \& Software Engineer} \hfill \textbf{2026 – Present}
-\begin{itemize}[noitemsep,topsep=2pt]
-    \item Founded Hadlock technologies LLC and built RaceTix, a digital ticketing platform integrating Shopify with signed, idempotent webhooks for automated ticket issuance and QR-code fulfillment
-    \item Developed real-time scanning and redemption workflows with event validation, partial redemption, role-based permissions, and append-only audit logging
+\heading{Experience}
+\entry{\kibuName}{\kibuTitle}{\kibuPeriod}
+\begin{itemize}
+  \item \kibuDescription.
 \end{itemize}
 
-\textscbf{Riverhead Raceway} \hfill \textscbf{Riverhead, NY}
-\textbf{Software Developer} \hfill \textbf{Oct 2020 – Present}
-\begin{itemize}[noitemsep,topsep=2pt]
-    \item Architected and deployed RaceHub, a Next.js/TypeScript/PostgreSQL production platform serving 1,500+ concurrent users and 250k+ monthly visitors
-    \item Designed APIs processing 10M+ requests monthly and built Docker/GitHub Actions CI/CD, monitoring, and automated operations maintaining 99.9\% uptime during racing season
+\entry{\href{https://hadlock.tech}{Hadlock Technologies LLC}}{Founder \& Software Engineer}{Jul 2026 – Present}
+\begin{itemize}
+  \item Developed \href{https://racetix.us}{\textbf{Racetix}} for racetracks to sell advance tickets through Stripe Connect. Built a gate scanner that validates QR codes on Apple Wallet and Google Wallet tickets.
+  \item Built \href{https://beenvoice.app}{\textbf{beenvoice}} with Next.js and Expo so freelancers can track hours, send recurring invoices, and monitor payments from a browser or phone.
 \end{itemize}
 
-\textscbf{Bucknell University} \hfill \textscbf{Lewisburg, PA}
-\textbf{Teaching Assistant – Software Engineering \& Engineering Design} \hfill \textbf{Aug 2023 – May 2026}
-\begin{itemize}[noitemsep,topsep=2pt]
-    \item Mentored 150+ students in software engineering, design patterns, and embedded systems; developed automated testing and grading tools
+\entry{\href{https://riverheadraceway.com}{\riverheadName}}{\riverheadTitle}{\riverheadPeriod}
+\begin{itemize}
+  \item Built \textbf{RaceHub} with Next.js, TypeScript, and PostgreSQL. It streams live race results to more than 1,500 concurrent users and serves 250,000+ visitors a month.
+  \item Maintain APIs that handle over 10 million requests a month. Automated deployments with Docker and GitHub Actions and maintained 99.9\% uptime during racing season.
 \end{itemize}
 
-\resumesection{Selected Engineering Projects}
-\textbf{Computer System from Scratch – Nand2Tetris} \hfill \textbf{HDL/Assembly/Java}
-\begin{itemize}[noitemsep,topsep=2pt]
-    \item Built a complete computer from NAND gates through OS: designed ALU, CPU, and memory and implemented an assembler, VM translator, compiler, and operating system
-\end{itemize}
-\textbf{Autonomous Vehicle Control – Chem-E-Car} \hfill \textbf{C++/Arduino}
-\begin{itemize}[noitemsep,topsep=2pt]
-    \item Led a 15-member interdisciplinary team; implemented finite-state embedded control and real-time sensor integration achieving \textpm10cm distance precision in AIChE competition
+\entry{Bucknell University}{Teaching Assistant, Software Engineering \& Engineering Design}{Aug 2023 – May 2026}
+\begin{itemize}
+  \item Built automated grading tools and mentored 150+ students in software design and embedded systems.
 \end{itemize}
 
-\input{shared/sections/skills-resume}
+\heading{Research \& publications}
+\entry{Bucknell University}{Human-Robot Interaction Researcher}{Jan 2023 – May 2026}
+\begin{itemize}
+  \item Built \textbf{HRIStudio} so researchers could control robots remotely and replay experiments with synchronized logs of robot actions and study conditions.
+  \item Ran a pilot study for my \href{https://soconnor.dev/api/publications/honors-thesis.pdf}{\textcolor{teal}{honors thesis}}. Across three sessions per tool, execution reliability scores averaged 96.7/100 for HRIStudio and 66.7/100 for Choregraphe.
+  \item Published two first-author IEEE RO-MAN papers on \href{https://soconnor.dev/api/publications/hristudio-lbr.pdf}{\textcolor{teal}{HRIStudio (2024)}} and \href{https://soconnor.dev/api/publications/ROMAN25_0574_FI.pdf}{\textcolor{teal}{reproducibility (2025)}}.
+\end{itemize}
+
+\heading{Selected engineering projects}
+\entry{Chem-E-Car}{Autonomous vehicle control}{C++ / Arduino}
+\begin{itemize}
+  \item Led a 15-person team and wrote the control software for a hydrogen-powered car. At the AIChE national competition, the car stopped within 10 cm of its target.
+\end{itemize}
+\entry{Nand2Tetris}{Computer architecture and compilers}{HDL / Assembly / Java}
+\begin{itemize}
+  \item Built a computer from NAND gates and wrote its assembler, VM translator, compiler, and operating system.
+\end{itemize}
+
+\heading{Education}
+\entry{Boston University}{M.S. in Computer Engineering}{Expected May 2027}
+\entry{Bucknell University}{B.S. in Computer Science and Engineering with Honors}{May 2026}
+Magna cum laude\divider Engineering GPA 3.92/4.00\divider Overall GPA 3.71/4.00\par
+James M. Pommersheim Research \& Innovation in Engineering Award
+
+\heading{Technical skills}
+\skillrow{Languages}{TypeScript, JavaScript, Python, SQL, C/C++, Java, Bash}
+\skillrow{Web \& data}{React, Next.js, Node.js, Expo, PostgreSQL, REST APIs, WebSockets}
+\skillrow{Tools}{Docker, GitHub Actions, Git, ROS, Arduino, OpenCV, PyTorch}
 \end{document}

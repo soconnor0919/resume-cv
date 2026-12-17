@@ -7,8 +7,7 @@ on:
     branches: [ main ]
 
 permissions:
-  contents: write
-  packages: read
+  contents: read
 
 jobs:
   build-public:
@@ -16,38 +15,43 @@ jobs:
     container: ghcr.io/xu-cheng/texlive-alpine:latest
     steps:
     - name: Install system dependencies
-      run: apk add --no-cache git gettext bash nodejs poppler-utils
+      run: apk add --no-cache git bash make nodejs poppler-utils
     - uses: actions/checkout@v4
-    - name: Create public info file
+    - name: Build public PDFs
       env:
+        CONTACT_FILE: /dev/null
         PERSONAL_NAME: ${{ secrets.PERSONAL_NAME || github.repository_owner }}
         PERSONAL_EMAIL: ${{ secrets.PERSONAL_EMAIL || '' }}
         PERSONAL_WEBSITE: ${{ secrets.PERSONAL_WEBSITE || '' }}
         PERSONAL_SCHOOL_EMAIL: ${{ secrets.PERSONAL_SCHOOL_EMAIL || '' }}
-      run: |
-        cat > personal_info.tex << 'EOL'
-        \newcommand{\personalName}{$PERSONAL_NAME}
-        \newcommand{\personalEmail}{$PERSONAL_EMAIL}
-        \newcommand{\personalPhone}{~}
-        \newcommand{\personalWebsite}{$PERSONAL_WEBSITE}
-        \newcommand{\personalSchoolEmail}{$PERSONAL_SCHOOL_EMAIL}
-        \newcommand{\personalHomeAddressLineOne}{~}
-        \newcommand{\personalHomeAddressLineTwo}{~}
-        \newcommand{\personalSchoolAddressLineOne}{~}
-        \newcommand{\personalSchoolAddressLineTwo}{~}
-        \newcommand{\personalSchoolAddressLineThree}{~}
-        EOL
-        envsubst < personal_info.tex > personal_info.tex.tmp
-        mv personal_info.tex.tmp personal_info.tex
-    - name: Compile LaTeX
-      run: |
-        latexmk -pdf -file-line-error -halt-on-error -interaction=nonstopmode resume.tex
-        latexmk -pdf -file-line-error -halt-on-error -interaction=nonstopmode cv.tex
+      run: make -j2 public
     - name: Enforce one-page resume
       run: |
-        pages=$(pdfinfo resume.pdf | awk '/^Pages:/ {print $2}')
-        echo "Resume pages: $pages"
+        pages=$(pdfinfo output/resume-public.pdf | awk '/^Pages:/ {print $2}')
         test "$pages" -eq 1
+    - name: Stage public PDFs
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      run: |
+        mkdir release
+        cp output/resume-public.pdf release/resume.pdf
+        cp output/cv-public.pdf release/cv.pdf
+    - uses: actions/upload-artifact@v4
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      with:
+        name: public-pdfs
+        path: release/*.pdf
+        if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build-public
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/download-artifact@v4
+      with:
+        name: public-pdfs
     - name: Update latest release
       uses: ncipollo/release-action@v1
       with:
@@ -62,7 +66,6 @@ jobs:
         removeArtifacts: true
         replacesArtifacts: true
     - name: Create numbered release
-      if: github.event_name == 'push'
       uses: ncipollo/release-action@v1
       with:
         artifacts: "resume.pdf,cv.pdf"
